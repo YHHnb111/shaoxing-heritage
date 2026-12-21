@@ -16,7 +16,7 @@
 | `GET` | `/portal/category/list` | 非遗项目分类列表 |
 | `GET` | `/portal/comment/list/{productId}` | 商品评价列表 |
 | `GET` | `/portal/search` | 全站关键词搜索（非遗、传承人、活动、商品、公告、影像） |
-| `GET` | `/portal/heritage/page` | 非遗项目分页查询（分类、关键词、排序） |
+| `GET` | `/portal/heritage/page` | 非遗项目分页查询（`current`、`size`、`categoryId`、`level`、`name`、`sort`：latest / hot / name） |
 | `GET` | `/portal/heritage/{id}` | 非遗项目详情（同时累计浏览量） |
 | `GET` | `/portal/inheritor/page` | 传承人分页查询 |
 | `GET` | `/portal/inheritor/{id}` | 传承人详情 |
@@ -83,7 +83,7 @@
 | `PUT` | `/admin/consultation/reply` | 回复用户咨询 |
 | `GET` | `/admin/export/orders` | 导出订单列表 CSV |
 | `GET` | `/admin/export/registrations` | 导出活动报名列表 CSV |
-| `GET` | `/admin/heritage/page` | 非遗项目管理 · 分页查询 |
+| `GET` | `/admin/heritage/page` | 非遗项目管理 · 分页查询（`name`、`categoryId`、`level`） |
 | `GET` | `/admin/heritage/{id}` | 非遗项目管理 · 详情 |
 | `POST` | `/admin/heritage` | 非遗项目管理 · 新增 |
 | `PUT` | `/admin/heritage` | 非遗项目管理 · 修改 |

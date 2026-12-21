@@ -15,6 +15,11 @@
                   @click="selectCategory(c.id)">{{ c.name }}</button>
         </div>
         <div class="search-area">
+          <select v-model="query.level" class="sort-select" @change="onLevel">
+            <option value="">全部级别</option>
+            <option value="国家级非物质文化遗产">国家级</option>
+            <option value="浙江省级非物质文化遗产">省级</option>
+          </select>
           <select v-model="query.sort" class="sort-select" @change="onSort">
             <option value="latest">最新发布</option>
             <option value="hot">最多浏览</option>
@@ -68,7 +73,7 @@ const loading = ref(false)
 const list = ref([])
 const total = ref(0)
 const categories = ref([])
-const query = reactive({ current: 1, size: 12, name: '', categoryId: null, sort: 'latest' })
+const query = reactive({ current: 1, size: 12, name: '', categoryId: null, level: '', sort: 'latest' })
 
 const totalPages = computed(() => Math.ceil(total.value / query.size))
 
@@ -90,6 +95,11 @@ function selectCategory(id) {
 }
 
 function onSearch() {
+  query.current = 1
+  loadData()
+}
+
+function onLevel() {
   query.current = 1
   loadData()
 }

@@ -23,10 +23,12 @@ public class HeritageController {
     public Result<Page<Heritage>> page(@RequestParam(defaultValue = "1") long current,
                                        @RequestParam(defaultValue = "10") long size,
                                        @RequestParam(required = false) String name,
-                                       @RequestParam(required = false) Long categoryId) {
+                                       @RequestParam(required = false) Long categoryId,
+                                       @RequestParam(required = false) String level) {
         LambdaQueryWrapper<Heritage> wrapper = new LambdaQueryWrapper<Heritage>()
                 .like(name != null && !name.isBlank(), Heritage::getName, name)
                 .eq(categoryId != null, Heritage::getCategoryId, categoryId)
+                .eq(level != null && !level.isBlank(), Heritage::getLevel, level)
                 .orderByDesc(Heritage::getId);
         return Result.success(heritageService.page(new Page<>(current, size), wrapper));
     }
@@ -67,11 +69,13 @@ public class HeritageController {
                                              @RequestParam(defaultValue = "10") long size,
                                              @RequestParam(required = false) String name,
                                              @RequestParam(required = false) Long categoryId,
+                                             @RequestParam(required = false) String level,
                                              @RequestParam(required = false) String sort) {
         LambdaQueryWrapper<Heritage> wrapper = new LambdaQueryWrapper<Heritage>()
                 .eq(Heritage::getStatus, 1)
                 .like(name != null && !name.isBlank(), Heritage::getName, name)
-                .eq(categoryId != null, Heritage::getCategoryId, categoryId);
+                .eq(categoryId != null, Heritage::getCategoryId, categoryId)
+                .eq(level != null && !level.isBlank(), Heritage::getLevel, level);
         String sortBy = sort == null ? "latest" : sort;
         switch (sortBy) {
             case "hot" -> wrapper.orderByDesc(Heritage::getViewCount);

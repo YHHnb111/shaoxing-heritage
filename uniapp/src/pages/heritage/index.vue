@@ -16,6 +16,16 @@
             @click="selectCat(c.id)">{{ c.name }}</view>
     </scroll-view>
 
+    <!-- 级别 -->
+    <scroll-view scroll-x class="cat-scroll level-scroll">
+      <view class="cat-tab" :class="{ active: !query.level }"
+            @click="selectLevel('')">全部级别</view>
+      <view class="cat-tab" :class="{ active: query.level === '国家级非物质文化遗产' }"
+            @click="selectLevel('国家级非物质文化遗产')">国家级</view>
+      <view class="cat-tab" :class="{ active: query.level === '浙江省级非物质文化遗产' }"
+            @click="selectLevel('浙江省级非物质文化遗产')">省级</view>
+    </scroll-view>
+
     <!-- 列表 -->
     <view class="grid">
       <view class="item card" v-for="h in list" :key="h.id"
@@ -47,7 +57,7 @@ const loading = ref(false)
 const list = ref([])
 const categories = ref([])
 const noMore = ref(false)
-const query = reactive({ current: 1, size: 6, categoryId: null, name: '' })
+const query = reactive({ current: 1, size: 6, categoryId: null, name: '', level: '' })
 
 async function loadData(reset = false) {
   if (loading.value) return
@@ -70,6 +80,11 @@ async function loadData(reset = false) {
 
 function selectCat(id) {
   query.categoryId = id
+  loadData(true)
+}
+
+function selectLevel(lv) {
+  query.level = lv
   loadData(true)
 }
 
@@ -115,6 +130,10 @@ loadData(true)
   white-space: nowrap;
   background: #fff;
   padding: 10rpx 16rpx 20rpx;
+}
+
+.level-scroll {
+  padding-top: 0;
 }
 
 .cat-tab {
