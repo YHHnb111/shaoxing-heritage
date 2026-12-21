@@ -1,0 +1,36 @@
+# ---------------- 依赖与构建产物 ----------------
+node_modules/
+dist/
+dist-ssr/
+unpackage/
+target/
+*.class
+
+# ---------------- 运行日志 ----------------
+*.log
+logs/
+backend/_run*
+uniapp/_h5*
+uniapp/_mp_build*
+
+# ---------------- 本地配置（可能包含密钥，不入库） ----------------
+backend/src/main/resources/application.yaml
+*.local
+.env
+.env.*
+!.env.example
+
+# ---------------- 开发过程产物 ----------------
+preview/
+backup/
+web/public/bootstrap.html
+
+# ---------------- IDE 与操作系统 ----------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
