@@ -1,0 +1,114 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": { "navigationBarTitleText": "绍兴非遗" }
+		},
+		{
+			"path": "pages/heritage/index",
+			"style": { "navigationBarTitleText": "非遗项目" }
+		},
+		{
+			"path": "pages/heritage/detail",
+			"style": { "navigationBarTitleText": "非遗详情" }
+		},
+		{
+			"path": "pages/map/index",
+			"style": { "navigationBarTitleText": "非遗数字地图" }
+		},
+		{
+			"path": "pages/inheritor/index",
+			"style": { "navigationBarTitleText": "非遗传承人" }
+		},
+		{
+			"path": "pages/inheritor/detail",
+			"style": { "navigationBarTitleText": "传承人详情" }
+		},
+		{
+			"path": "pages/activity/index",
+			"style": { "navigationBarTitleText": "文化活动" }
+		},
+		{
+			"path": "pages/activity/detail",
+			"style": { "navigationBarTitleText": "活动详情" }
+		},
+		{
+			"path": "pages/notice/index",
+			"style": { "navigationBarTitleText": "平台公告" }
+		},
+		{
+			"path": "pages/notice/detail",
+			"style": { "navigationBarTitleText": "公告详情" }
+		},
+		{
+			"path": "pages/video/index",
+			"style": { "navigationBarTitleText": "非遗影像" }
+		},
+		{
+			"path": "pages/video/detail",
+			"style": { "navigationBarTitleText": "影像详情" }
+		},
+		{
+			"path": "pages/shop/index",
+			"style": { "navigationBarTitleText": "非遗商城" }
+		},
+		{
+			"path": "pages/product/detail",
+			"style": { "navigationBarTitleText": "商品详情" }
+		},
+		{
+			"path": "pages/cart/index",
+			"style": { "navigationBarTitleText": "购物车" }
+		},
+		{
+			"path": "pages/user/index",
+			"style": { "navigationBarTitleText": "个人中心" }
+		},
+		{
+			"path": "pages/login/index",
+			"style": { "navigationBarTitleText": "登录" }
+		},
+		{
+			"path": "pages/register/index",
+			"style": { "navigationBarTitleText": "注册" }
+		},
+		{
+			"path": "pages/order/index",
+			"style": { "navigationBarTitleText": "我的订单" }
+		},
+		{
+			"path": "pages/registration/index",
+			"style": { "navigationBarTitleText": "我的报名" }
+		},
+		{
+			"path": "pages/favorite/index",
+			"style": { "navigationBarTitleText": "我的收藏" }
+		},
+		{
+			"path": "pages/consultation/index",
+			"style": { "navigationBarTitleText": "在线咨询" }
+		},
+		{
+			"path": "pages/ai/index",
+			"style": { "navigationBarTitleText": "AI智能问答" }
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "绍兴非遗",
+		"navigationBarBackgroundColor": "#9d2933",
+		"backgroundColor": "#f7f5f0"
+	},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#9d2933",
+		"backgroundColor": "#ffffff",
+		"borderStyle": "black",
+		"list": [
+			{ "pagePath": "pages/index/index", "text": "首页" },
+			{ "pagePath": "pages/shop/index", "text": "商城" },
+			{ "pagePath": "pages/cart/index", "text": "购物车" },
+			{ "pagePath": "pages/user/index", "text": "我的" }
+		]
+	}
+}

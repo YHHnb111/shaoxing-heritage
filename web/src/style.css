@@ -1,0 +1,397 @@
+/* ==========================================================================
+   绍兴非遗数字展示平台 · 全局设计系统
+   墨韵越州：墨青底 / 朱砂红 / 鎏金线 / 宋体标题
+   ========================================================================== */
+
+:root {
+  /* 主色 */
+  --primary: #9c2b2b;
+  --primary-dark: #7a1b1b;
+  --primary-light: #b8433a;
+  --primary-08: rgba(156, 43, 43, 0.08);
+  --primary-16: rgba(156, 43, 43, 0.16);
+
+  /* 辅色 */
+  --gold: #c9a063;
+  --gold-light: #e3c48d;
+  --gold-20: rgba(201, 160, 99, 0.2);
+
+  /* 墨色 */
+  --ink: #1b232b;
+  --ink-2: #22303d;
+  --ink-3: #14202a;
+
+  /* 文字 */
+  --text: #3a3733;
+  --text-light: #6e6a63;
+  --text-muted: #9c968c;
+
+  /* 底色 */
+  --bg: #f7f4ee;
+  --bg-deep: #efe9df;
+  --white: #fff;
+  --border: #e8e1d5;
+  --border-light: #f0eae0;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(28, 24, 20, 0.05);
+  --shadow: 0 2px 10px rgba(28, 24, 20, 0.05), 0 12px 28px -18px rgba(28, 24, 20, 0.18);
+  --shadow-hover: 0 6px 16px rgba(28, 24, 20, 0.07), 0 24px 48px -22px rgba(28, 24, 20, 0.28);
+  --shadow-gold: 0 12px 34px -16px rgba(201, 160, 99, 0.55);
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 字体 */
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 纸纹底：极淡的斜向纹理，避免大面积纯色发空 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 12% 8%, rgba(201, 160, 99, 0.09), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(156, 43, 43, 0.06), transparent 38%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+}
+
+::selection {
+  background: var(--primary-16);
+  color: var(--primary-dark);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d0c4;
+  border: 3px solid var(--bg);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c3b9a9;
+}
+
+.container {
+  width: 1200px;
+  max-width: 92%;
+  margin: 0 auto;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 30px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  box-shadow: 0 10px 24px -12px rgba(122, 27, 27, 0.75);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), filter 0.3s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 30px -12px rgba(122, 27, 27, 0.7);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(122, 27, 27, 0.75);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #4a3618;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-sm {
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+/* ---------- 区块标题 ---------- */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.14em;
+  margin-bottom: 10px;
+  color: var(--ink);
+  position: relative;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* 标题下的金色短线 */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ---------- 内页头图 ---------- */
+.page-banner {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(circle at 20% 20%, rgba(201, 160, 99, 0.28), transparent 55%),
+    linear-gradient(135deg, #2a1b1c 0%, #7a1b1b 55%, #9c2b2b 100%);
+}
+
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  opacity: 0.5;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -90px;
+  width: 520px;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(201, 160, 99, 0.35), transparent 70%);
+  filter: blur(6px);
+}
+
+.page-banner h2 {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.page-banner p {
+  position: relative;
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+/* ---------- 通用卡片与标签 ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--gold-20);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-08);
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.tag-gold {
+  background: var(--gold-20);
+  color: #8a6a34;
+}
+
+/* 价格 */
+.price {
+  font-family: var(--font-serif);
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 56px 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 分页条（旧页面手工分页） ---------- */
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.pager button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius-pill);
+  color: var(--text-light);
+  transition: all 0.25s var(--ease);
+}
+
+.pager button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pager button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- 入场动效 ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
